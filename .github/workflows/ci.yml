@@ -47,7 +47,8 @@ jobs:
           failed = []
           for url in set(urls):
               try:
-                  r = requests.head(url, timeout=10, allow_redirects=True)
+                  r = requests.get(url, timeout=15, allow_redirects=True, stream=True)
+                  r.close()
                   if r.status_code >= 400:
                       failed.append((url, r.status_code))
               except Exception as e:
