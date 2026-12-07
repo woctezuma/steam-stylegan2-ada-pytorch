@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Validate notebook JSON syntax
+        run: |
+          for nb in *.ipynb; do
+            echo "Validating $nb"
+            python -m json.tool "$nb" > /dev/null
+          done
+
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Check README links
+        run: |
+          python -c "
+          import re, requests, sys
+          with open('README.md') as f:
+              content = f.read()
+          urls = re.findall(r'https?://[^\s\)\]>]+', content)
+          failed = []
+          for url in set(urls):
+              try:
+                  r = requests.head(url, timeout=10, allow_redirects=True)
+                  if r.status_code >= 400:
+                      failed.append((url, r.status_code))
+              except Exception as e:
+                  failed.append((url, str(e)))
+          if failed:
+              for url, err in failed:
+                  print(f'FAILED: {url} -> {err}')
+              sys.exit(1)
+          print(f'All {len(set(urls))} links OK')
+          "

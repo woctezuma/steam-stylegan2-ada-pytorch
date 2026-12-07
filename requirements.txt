@@ -1,0 +1,23 @@
+# Core dependencies for StyleGAN2-ADA (PyTorch)
+# Install with: pip install -r requirements.txt
+
+# Build tools
+ninja==1.11.1
+
+# PyTorch (install the CUDA-compatible version for your system)
+# See: https://pytorch.org/get-started/locally/
+torch>=1.9.0
+torchvision>=0.10.0
+
+# Image processing
+Pillow>=9.0.0
+scipy>=1.7.0
+
+# Utilities
+tqdm>=4.62.0
+requests>=2.26.0
+click>=8.0.0
+
+# Colab-specific (only needed in Google Colab)
+# Google-Colab-Transfer==0.1.1
+gdown>=4.4.0

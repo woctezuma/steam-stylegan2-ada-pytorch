@@ -1,0 +1,21 @@
+# Datasets and downloaded archives
+steam-oneface-lr_with_retinaface.tar.gz
+steam-oneface-lr/
+/content/datasets/
+
+# Training outputs and checkpoints
+training-runs/
+out/
+img/
+*.pkl
+*.npz
+
+# Colab artifacts
+*.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Local environment
+.env
+.venv/
+venv/
