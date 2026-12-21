@@ -12,11 +12,14 @@ torchvision>=0.10.0
 # Image processing
 Pillow>=9.0.0
 scipy>=1.7.0
+imageio>=2.9.0
+imageio-ffmpeg==0.4.3
 
 # Utilities
 tqdm>=4.62.0
 requests>=2.26.0
 click>=8.0.0
+psutil>=5.8.0
 
 # Colab-specific (only needed in Google Colab)
 # Google-Colab-Transfer==0.1.1

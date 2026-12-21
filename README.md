@@ -22,13 +22,13 @@ obtained with the `retinaface` face detection module:
 -   consists of 2.5k Steam banners (256x256 resolution) which should all feature exactly one face,
 -   can be downloaded (74 MB) with the following commands:
 ```bash
-!gdown --id 1-0Nk7H6Cn3Nt60EdHG_NWSA8ohi2oBqr
-!tar xf steam-oneface-lr_with_retinaface.tar.gz
+gdown --id 1-0Nk7H6Cn3Nt60EdHG_NWSA8ohi2oBqr
+tar xf steam-oneface-lr_with_retinaface.tar.gz
 ```
 
 ## Usage
 
--   Run [`training.ipynb`][colab-notebook-training] to train a model from scratch,
+-   Run [`training.ipynb`][colab-notebook-training] to train a model using transfer learning,
 [![Open In Colab][colab-badge]][colab-notebook-training]
 -   Run [`image_sampling.ipynb`][colab-notebook-sampling] to generate images with a trained model,
 [![Open In Colab][colab-badge]][colab-notebook-sampling]

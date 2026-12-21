@@ -24,6 +24,9 @@ jobs:
             python -m json.tool "$nb" > /dev/null
           done
 
+      - name: Validate repository invariants
+        run: python scripts/validate_repository.py
+
   check-links:
     runs-on: ubuntu-latest
     steps:
